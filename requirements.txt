@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+jinja2
+python-multipart
+anthropic
+pymupdf
+python-docx
+python-dotenv
+
+
+#python -m uvicorn main:app --reload --port 1506

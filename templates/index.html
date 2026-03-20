@@ -1,0 +1,1056 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ResumeIQ — QA Resume Screener | PwC</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@300;400;600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  /* ── PwC Design Tokens ───────────────────────────────────────────────── */
+  :root {
+    --pwc-orange:      #D04A02;
+    --pwc-orange-dark: #A53900;
+    --pwc-orange-lt:   #FFF0E8;
+    --pwc-red:         #E0301E;
+    --pwc-black:       #1A1A1A;
+    --pwc-grey-90:     #2D2D2D;
+    --pwc-grey-70:     #4D4D4D;
+    --pwc-grey-50:     #7F7F7F;
+    --pwc-grey-20:     #CCCCCC;
+    --pwc-grey-10:     #E8E8E8;
+    --pwc-grey-05:     #F5F5F5;
+    --pwc-white:       #FFFFFF;
+    --pwc-green:       #22992E;
+    --pwc-blue:        #295496;
+
+    --font-sans:  'Source Sans 3', 'Helvetica Neue', Arial, sans-serif;
+    --font-serif: 'Source Serif 4', Georgia, serif;
+
+    --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.10);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --radius: 2px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--pwc-grey-05);
+    color: var(--pwc-grey-90);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── Top utility bar ── */
+  .top-bar {
+    background: var(--pwc-black);
+    padding: 6px 40px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 20px;
+  }
+  .top-bar span {
+    font-size: 11px;
+    color: var(--pwc-grey-20);
+    letter-spacing: 0.3px;
+  }
+  .top-bar a { color: var(--pwc-grey-20); text-decoration: none; font-size: 11px; }
+  .top-bar a:hover { color: var(--pwc-white); }
+
+  /* ── Main header ── */
+  header {
+    background: var(--pwc-white);
+    border-bottom: 3px solid var(--pwc-orange);
+    padding: 0 40px;
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    position: sticky;
+    top: 0;
+    z-index: 200;
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* PwC Logo block */
+  .pwc-logo {
+    display: flex;
+    align-items: center;
+    padding: 18px 32px 18px 0;
+    border-right: 1px solid var(--pwc-grey-10);
+    margin-right: 28px;
+    gap: 0;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+  .pwc-logo-box {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+  }
+  /* PwC interlocking squares — simplified SVG wordmark */
+  .pwc-wordmark {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+    color: var(--pwc-orange);
+    line-height: 1;
+  }
+  .pwc-wordmark em {
+    font-style: normal;
+    color: var(--pwc-grey-90);
+    font-weight: 300;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    display: block;
+    margin-top: 1px;
+  }
+
+  /* App title in header */
+  .header-app {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+  }
+  .header-app-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--pwc-grey-90);
+    letter-spacing: -0.2px;
+  }
+  .header-app-title span { color: var(--pwc-orange); }
+  .header-app-sub {
+    font-size: 11px;
+    color: var(--pwc-grey-50);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+  }
+
+  .header-spacer { flex: 1; }
+
+  .header-badge {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    color: var(--pwc-grey-50);
+    padding: 0 0 0 20px;
+    border-left: 1px solid var(--pwc-grey-10);
+  }
+  .header-badge::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--pwc-green);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ── Page wrapper ── */
+  .page-wrap {
+    flex: 1;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 28px 40px 48px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  /* ── Page title strip ── */
+  .page-title-strip {
+    background: var(--pwc-white);
+    border-left: 4px solid var(--pwc-orange);
+    padding: 18px 24px;
+    box-shadow: var(--shadow-sm);
+  }
+  .page-title-strip h2 {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--pwc-grey-90);
+    margin-bottom: 4px;
+  }
+  .page-title-strip p {
+    font-size: 13px;
+    color: var(--pwc-grey-50);
+  }
+
+  /* ── Main grid ── */
+  .main-grid {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+
+  /* ── Cards ── */
+  .card {
+    background: var(--pwc-white);
+    box-shadow: var(--shadow-sm);
+    border-top: 2px solid var(--pwc-orange);
+  }
+
+  .card-header {
+    padding: 16px 20px 14px;
+    border-bottom: 1px solid var(--pwc-grey-10);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .card-header-icon {
+    width: 32px; height: 32px;
+    background: var(--pwc-orange-lt);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .card-header-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--pwc-grey-90);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+  }
+  .card-body { padding: 20px; display: flex; flex-direction: column; gap: 20px; }
+
+  /* ── Section labels ── */
+  .field-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--pwc-grey-50);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .field-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--pwc-grey-10);
+  }
+
+  /* ── Role selector ── */
+  .role-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .role-btn {
+    background: var(--pwc-white);
+    border: 1px solid var(--pwc-grey-20);
+    border-radius: var(--radius);
+    padding: 10px 12px;
+    cursor: pointer;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--pwc-grey-70);
+    text-align: left;
+    transition: all 0.15s;
+    line-height: 1.3;
+  }
+  .role-btn:hover {
+    border-color: var(--pwc-orange);
+    color: var(--pwc-orange);
+    background: var(--pwc-orange-lt);
+  }
+  .role-btn.active {
+    border-color: var(--pwc-orange);
+    border-left-width: 3px;
+    background: var(--pwc-orange-lt);
+    color: var(--pwc-orange-dark);
+    font-weight: 700;
+  }
+  .role-icon { font-size: 14px; display: block; margin-bottom: 3px; }
+
+  /* ── Keywords ── */
+  .keywords-wrapper {
+    background: var(--pwc-grey-05);
+    border: 1px solid var(--pwc-grey-20);
+    border-radius: var(--radius);
+    padding: 10px;
+    min-height: 72px;
+    cursor: text;
+    transition: border-color 0.15s;
+  }
+  .keywords-wrapper:focus-within { border-color: var(--pwc-orange); }
+  .keyword-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 6px; }
+  .chip {
+    background: var(--pwc-orange-lt);
+    border: 1px solid rgba(208,74,2,0.3);
+    border-radius: 2px;
+    padding: 2px 8px;
+    font-size: 11px;
+    color: var(--pwc-orange-dark);
+    font-weight: 600;
+    display: flex; align-items: center; gap: 5px;
+    letter-spacing: 0.2px;
+  }
+  .chip-x { cursor: pointer; color: var(--pwc-orange); font-size: 13px; line-height: 1; transition: color 0.1s; }
+  .chip-x:hover { color: var(--pwc-red); }
+  #keyword-input { background: transparent; border: none; outline: none; color: var(--pwc-grey-90); font-size: 12px; font-family: var(--font-sans); width: 100%; }
+  #keyword-input::placeholder { color: var(--pwc-grey-50); }
+
+  /* ── Threshold slider ── */
+  .threshold-row { display: flex; align-items: center; justify-content: space-between; }
+  .threshold-label { font-size: 13px; color: var(--pwc-grey-70); }
+  .threshold-val {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--pwc-orange);
+    font-family: var(--font-sans);
+    min-width: 48px;
+    text-align: right;
+  }
+  input[type=range] {
+    -webkit-appearance: none;
+    width: 100%; height: 3px;
+    background: var(--pwc-grey-20);
+    border-radius: 2px;
+    margin-top: 10px;
+    cursor: pointer;
+    outline: none;
+  }
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: var(--pwc-orange);
+    border: 2px solid var(--pwc-white);
+    box-shadow: 0 0 0 2px var(--pwc-orange);
+    cursor: pointer;
+  }
+  input[type=range]::-moz-range-thumb {
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--pwc-orange);
+    border: 2px solid var(--pwc-white);
+    box-shadow: 0 0 0 2px var(--pwc-orange);
+    cursor: pointer;
+  }
+
+  /* ── Select dropdown ── */
+  .pwc-select {
+    width: 100%;
+    background: var(--pwc-white);
+    border: 1px solid var(--pwc-grey-20);
+    border-radius: var(--radius);
+    padding: 9px 12px;
+    color: var(--pwc-grey-90);
+    font-family: var(--font-sans);
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+    transition: border-color 0.15s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%237F7F7F' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    padding-right: 32px;
+  }
+  .pwc-select:focus { border-color: var(--pwc-orange); }
+
+  /* ── Scoring weights ── */
+  .weights-box {
+    background: var(--pwc-grey-05);
+    border: 1px solid var(--pwc-grey-10);
+    border-radius: var(--radius);
+    padding: 14px;
+  }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 9px; }
+  .bar-row:last-child { margin-bottom: 0; }
+  .bar-label { font-size: 11px; color: var(--pwc-grey-70); width: 110px; flex-shrink: 0; font-weight: 600; }
+  .bar-track { flex: 1; height: 5px; background: var(--pwc-grey-10); border-radius: 2px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 2px; }
+  .bar-val { font-size: 11px; color: var(--pwc-grey-50); width: 28px; text-align: right; font-weight: 700; }
+
+  /* ── Right column ── */
+  .right-col { display: flex; flex-direction: column; gap: 20px; }
+
+  /* ── Upload zone ── */
+  .upload-zone {
+    border: 1.5px dashed var(--pwc-grey-20);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: all 0.15s;
+    background: var(--pwc-grey-05);
+    position: relative;
+  }
+  .upload-zone:hover, .upload-zone.dragover {
+    border-color: var(--pwc-orange);
+    background: var(--pwc-orange-lt);
+  }
+  .upload-zone.has-file {
+    border-style: solid;
+    border-color: var(--pwc-orange);
+    background: var(--pwc-orange-lt);
+  }
+  .upload-zone input[type=file] { position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%; }
+  .upload-icon-box {
+    width: 44px; height: 44px;
+    background: var(--pwc-white);
+    border: 1px solid var(--pwc-grey-20);
+    border-radius: var(--radius);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+    transition: border-color 0.15s;
+  }
+  .upload-zone.has-file .upload-icon-box { border-color: var(--pwc-orange); }
+  .upload-text { flex: 1; min-width: 0; }
+  .upload-title { font-size: 13px; font-weight: 700; color: var(--pwc-grey-90); margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .upload-sub { font-size: 11px; color: var(--pwc-grey-50); }
+  .upload-zone.has-file .upload-title { color: var(--pwc-orange-dark); }
+
+  .file-tag {
+    display: inline-flex; align-items: center; gap: 5px;
+    background: var(--pwc-orange);
+    border-radius: var(--radius);
+    padding: 3px 10px;
+    font-size: 11px; font-weight: 700;
+    color: var(--pwc-white);
+    flex-shrink: 0;
+    letter-spacing: 0.5px;
+  }
+  .file-tag-x { cursor: pointer; opacity: 0.7; font-size: 13px; z-index: 2; position: relative; transition: opacity 0.1s; }
+  .file-tag-x:hover { opacity: 1; }
+
+  /* ── Or divider ── */
+  .or-divider { display: flex; align-items: center; gap: 12px; font-size: 11px; color: var(--pwc-grey-50); font-weight: 700; text-transform: uppercase; letter-spacing: 1px; }
+  .or-divider::before, .or-divider::after { content: ''; flex: 1; height: 1px; background: var(--pwc-grey-10); }
+
+  /* ── Textarea ── */
+  #resume-input {
+    width: 100%; min-height: 220px;
+    background: var(--pwc-white);
+    border: 1px solid var(--pwc-grey-20);
+    border-radius: var(--radius);
+    padding: 16px;
+    color: var(--pwc-grey-90);
+    font-family: 'Courier New', monospace;
+    font-size: 12px;
+    line-height: 1.7;
+    resize: vertical;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  #resume-input:focus { border-color: var(--pwc-orange); }
+  #resume-input::placeholder { color: var(--pwc-grey-50); font-family: var(--font-sans); font-size: 13px; }
+  #resume-input:disabled { opacity: 0.5; cursor: not-allowed; background: var(--pwc-grey-05); }
+
+  /* ── Action row ── */
+  .action-row { display: flex; align-items: center; gap: 12px; }
+  .btn-primary {
+    flex: 1;
+    background: var(--pwc-orange);
+    border: none;
+    border-radius: var(--radius);
+    padding: 13px 28px;
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--pwc-white);
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    transition: background 0.15s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary:hover { background: var(--pwc-orange-dark); }
+  .btn-primary:disabled { background: var(--pwc-grey-20); cursor: not-allowed; }
+  .btn-secondary {
+    background: var(--pwc-white);
+    border: 1px solid var(--pwc-grey-20);
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--pwc-grey-70);
+    cursor: pointer;
+    transition: all 0.15s;
+    white-space: nowrap;
+  }
+  .btn-secondary:hover { border-color: var(--pwc-orange); color: var(--pwc-orange); }
+
+  /* ── Results card ── */
+  #results { display: none; }
+  #results.visible { display: flex; flex-direction: column; gap: 0; }
+
+  .results-card {
+    background: var(--pwc-white);
+    box-shadow: var(--shadow-sm);
+    border-top: 2px solid var(--pwc-orange);
+    overflow: hidden;
+  }
+
+  /* Score header band */
+  .score-band {
+    padding: 24px 28px;
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    border-bottom: 1px solid var(--pwc-grey-10);
+  }
+
+  /* Score donut */
+  .score-donut-wrap { position: relative; flex-shrink: 0; }
+  .score-donut-wrap svg { display: block; }
+  .score-donut-center {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+  .score-num { font-size: 30px; font-weight: 700; line-height: 1; color: var(--pwc-grey-90); }
+  .score-denom { font-size: 11px; color: var(--pwc-grey-50); font-weight: 600; margin-top: 1px; }
+
+  .score-meta { flex: 1; }
+  .verdict-tag {
+    display: inline-block;
+    padding: 4px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+  }
+  .verdict-tag.strong  { background: #E8F5EA; color: #1A7027; border: 1px solid #A8D5AC; }
+  .verdict-tag.good    { background: #EEF4FF; color: #1E4DAA; border: 1px solid #ACC4EE; }
+  .verdict-tag.partial { background: #FFF8E8; color: #8A5700; border: 1px solid #EDD690; }
+  .verdict-tag.weak    { background: #FFF0EE; color: #9C1A0F; border: 1px solid #F0A09A; }
+
+  .shortlist-pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+  }
+  .shortlist-pill.yes { background: #22992E; color: var(--pwc-white); }
+  .shortlist-pill.no  { background: var(--pwc-grey-10); color: var(--pwc-grey-50); border: 1px solid var(--pwc-grey-20); }
+
+  .score-summary { font-size: 13px; color: var(--pwc-grey-70); line-height: 1.6; max-width: 520px; }
+
+  /* Results sections */
+  .result-section { padding: 20px 28px; border-bottom: 1px solid var(--pwc-grey-10); }
+  .result-section:last-child { border-bottom: none; }
+
+  /* KW chips */
+  .kw-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+  .kw-hit { border-radius: var(--radius); padding: 4px 10px; font-size: 11px; font-weight: 700; display: flex; align-items: center; gap: 5px; letter-spacing: 0.3px; }
+  .kw-hit.found   { background: #E8F5EA; border: 1px solid #A8D5AC; color: #1A7027; }
+  .kw-hit.missing { background: var(--pwc-grey-05); border: 1px solid var(--pwc-grey-20); color: var(--pwc-grey-50); }
+
+  /* Breakdown bars (results) */
+  .res-bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .res-bar-label { font-size: 12px; color: var(--pwc-grey-70); width: 130px; flex-shrink: 0; font-weight: 600; }
+  .res-bar-track { flex: 1; height: 6px; background: var(--pwc-grey-10); border-radius: 2px; overflow: hidden; }
+  .res-bar-fill { height: 100%; border-radius: 2px; background: var(--pwc-orange); transition: width 1s cubic-bezier(0.16,1,0.3,1); }
+  .res-bar-val { font-size: 12px; color: var(--pwc-grey-90); width: 32px; text-align: right; font-weight: 700; }
+
+  /* AI note box */
+  .ai-note {
+    background: var(--pwc-grey-05);
+    border-left: 3px solid var(--pwc-orange);
+    padding: 14px 16px;
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--pwc-grey-70);
+    border-radius: 0 var(--radius) var(--radius) 0;
+    margin-top: 12px;
+  }
+  .ai-note strong { color: var(--pwc-grey-90); }
+
+  /* ── Loading / Error ── */
+  .loading-wrap { display: flex; align-items: center; gap: 12px; padding: 24px 28px; color: var(--pwc-grey-50); font-size: 13px; }
+  .spinner { width: 20px; height: 20px; border: 2px solid var(--pwc-grey-20); border-top-color: var(--pwc-orange); border-radius: 50%; animation: spin 0.8s linear infinite; flex-shrink: 0; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .error-box { padding: 16px 20px; background: #FFF0EE; border-left: 3px solid var(--pwc-red); font-size: 13px; color: #7A1A14; }
+
+  /* ── Footer ── */
+  footer {
+    background: var(--pwc-black);
+    color: var(--pwc-grey-50);
+    padding: 20px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 11px;
+    margin-top: auto;
+  }
+  footer span { color: var(--pwc-grey-50); }
+
+  /* ── Processing badge ── */
+  .processing-badge { display: none; align-items: center; gap: 6px; font-size: 11px; color: var(--pwc-grey-50); flex-shrink: 0; }
+  .processing-badge.visible { display: flex; }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: var(--pwc-grey-05); }
+  ::-webkit-scrollbar-thumb { background: var(--pwc-grey-20); border-radius: 2px; }
+
+  /* ── Responsive ── */
+  @media (max-width: 900px) {
+    .main-grid { grid-template-columns: 1fr; }
+    header { padding: 0 20px; }
+    .page-wrap { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Utility top bar -->
+<div class="top-bar">
+  <span>PwC India Internal Tool</span>
+  <a href="#">Help</a>
+  <a href="#">Contact HR</a>
+</div>
+
+<!-- Main header -->
+<header>
+  <div class="pwc-logo">
+    <div class="pwc-logo-box">
+      <svg width="48" height="36" viewBox="0 0 48 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- PwC stylised squares mark -->
+        <rect x="0"  y="0"  width="14" height="14" fill="#D04A02"/>
+        <rect x="16" y="0"  width="14" height="14" fill="#D04A02" opacity="0.7"/>
+        <rect x="0"  y="16" width="14" height="14" fill="#D04A02" opacity="0.5"/>
+        <rect x="16" y="16" width="14" height="14" fill="#D04A02" opacity="0.35"/>
+        <rect x="32" y="8"  width="14" height="14" fill="#D04A02" opacity="0.2"/>
+      </svg>
+      <div class="pwc-wordmark">PwC<em>India</em></div>
+    </div>
+  </div>
+
+  <div class="header-app">
+    <div class="header-app-title">Resume<span>IQ</span></div>
+    <div class="header-app-sub">QA Talent Screening Platform</div>
+  </div>
+
+  <div class="header-spacer"></div>
+
+  <div class="header-badge">AI-Assisted Screening Active</div>
+</header>
+
+<!-- Page content -->
+<div class="page-wrap">
+
+  <!-- Page title -->
+  <div class="page-title-strip">
+    <h2>QA / Testing Role Screener</h2>
+    <p>Upload or paste a candidate resume. The AI analyses keyword fit, experience depth, and tool proficiency — returning a structured shortlist recommendation.</p>
+  </div>
+
+  <!-- Main grid -->
+  <div class="main-grid">
+
+    <!-- ── Left: Configuration panel ── -->
+    <div class="card">
+      <div class="card-header">
+        <div class="card-header-icon">⚙️</div>
+        <span class="card-header-title">Screening Configuration</span>
+      </div>
+      <div class="card-body">
+
+        <!-- Role type -->
+        <div>
+          <div class="field-label">Role Type</div>
+          <div class="role-grid">
+            <button class="role-btn active" data-role="qa_engineer" onclick="selectRole(this)">
+              <span class="role-icon">🧪</span>QA Engineer
+            </button>
+            <button class="role-btn" data-role="sdet" onclick="selectRole(this)">
+              <span class="role-icon">⚙️</span>SDET
+            </button>
+            <button class="role-btn" data-role="test_lead" onclick="selectRole(this)">
+              <span class="role-icon">🎯</span>Test Lead
+            </button>
+            <button class="role-btn" data-role="perf_test" onclick="selectRole(this)">
+              <span class="role-icon">📊</span>Perf Tester
+            </button>
+          </div>
+        </div>
+
+        <!-- Keywords -->
+        <div>
+          <div class="field-label">Must-Have Keywords</div>
+          <div class="keywords-wrapper" onclick="document.getElementById('keyword-input').focus()">
+            <div class="keyword-chips" id="chip-container"></div>
+            <input id="keyword-input" placeholder="Type keyword & press Enter…" onkeydown="handleKeyword(event)" />
+          </div>
+          <div style="font-size:11px;color:var(--pwc-grey-50);margin-top:6px;">Press Enter or comma to add · Click × to remove</div>
+        </div>
+
+        <!-- Threshold -->
+        <div>
+          <div class="field-label">Shortlist Threshold</div>
+          <div class="threshold-row">
+            <span class="threshold-label">Minimum score to shortlist</span>
+            <span class="threshold-val" id="thresh-val">60%</span>
+          </div>
+          <input type="range" min="30" max="90" value="60" step="5"
+                 oninput="document.getElementById('thresh-val').textContent=this.value+'%'; threshold=parseInt(this.value)" />
+        </div>
+
+        <!-- Experience level -->
+        <div>
+          <div class="field-label">Experience Level</div>
+          <select id="exp-level" class="pwc-select">
+            <option value="any">Any Level</option>
+            <option value="junior">Junior (0–2 yrs)</option>
+            <option value="mid">Mid-level (2–5 yrs)</option>
+            <option value="senior">Senior (5+ yrs)</option>
+          </select>
+        </div>
+
+        <!-- Scoring weights -->
+        <div>
+          <div class="field-label">Scoring Weights</div>
+          <div class="weights-box">
+            <div id="weight-bars"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── Right: Resume input + results ── -->
+    <div class="right-col">
+
+      <!-- Resume input card -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-header-icon">📄</div>
+          <span class="card-header-title">Resume Input</span>
+          <div style="margin-left:auto;display:flex;gap:8px;">
+            <button class="btn-secondary" style="padding:6px 12px;font-size:12px;" onclick="loadSample()">Load Sample</button>
+            <button class="btn-secondary" style="padding:6px 12px;font-size:12px;" onclick="clearAll()">Clear</button>
+          </div>
+        </div>
+        <div class="card-body">
+
+          <!-- Upload zone -->
+          <div>
+            <div class="field-label">Upload File</div>
+            <div class="upload-zone" id="upload-zone"
+                 ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+              <input type="file" id="file-input"
+                     accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                     onchange="handleFileSelect(event)" />
+              <div class="upload-icon-box" id="upload-icon">📄</div>
+              <div class="upload-text">
+                <div class="upload-title" id="upload-title">Upload Resume File</div>
+                <div class="upload-sub" id="upload-sub">PDF, DOC or DOCX · Drag & drop or click to browse</div>
+              </div>
+              <div class="processing-badge" id="processing-badge">
+                <div class="spinner" style="width:14px;height:14px;border-width:2px;"></div>
+                Reading…
+              </div>
+              <div id="file-tag-wrap"></div>
+            </div>
+          </div>
+
+          <div class="or-divider">or paste text</div>
+
+          <!-- Textarea -->
+          <div>
+            <div class="field-label">Resume Text</div>
+            <textarea id="resume-input" placeholder="Paste the candidate's resume here…
+
+Include work experience, skills, education, certifications, and any relevant information. The AI will analyse keyword presence, skill depth, and role fit."></textarea>
+          </div>
+
+          <!-- Action row -->
+          <div class="action-row">
+            <button class="btn-primary" id="analyze-btn" onclick="analyzeResume()">
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L13 7L7 13M1 7H13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Analyse Resume
+            </button>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="results"></div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <span>© 2025 PwC. All rights reserved. For internal use only.</span>
+  <span>ResumeIQ v1.0 · Powered by Claude AI</span>
+</footer>
+
+<script>
+  // ── State ──
+  let keywords  = [];
+  let threshold = 60;
+  let uploadedFile = null;
+
+  const ROLE_KEYWORDS = {
+    qa_engineer: ['Selenium','TestNG','JUnit','JIRA','Agile','Bug Tracking','Test Cases','Regression Testing','API Testing','Postman','Manual Testing','Automation'],
+    sdet:        ['Selenium','Python','Java','CI/CD','Jenkins','Git','REST API','Pytest','Page Object Model','Docker','BDD','Cucumber'],
+    test_lead:   ['Test Strategy','Test Planning','Team Lead','Defect Management','Risk Analysis','Stakeholder','Metrics','SDLC','Agile','JIRA','Release Management'],
+    perf_test:   ['JMeter','LoadRunner','Gatling','Performance Testing','Load Testing','Stress Testing','Throughput','Latency','Grafana','Response Time','Baseline'],
+  };
+
+  const WEIGHTS = [
+    { label:'Keyword Match',    key:'keyword',    color:'#D04A02', w:40 },
+    { label:'Experience Fit',   key:'experience', color:'#295496', w:30 },
+    { label:'Tool Proficiency', key:'tools',      color:'#22992E', w:20 },
+    { label:'Certifications',   key:'certs',      color:'#7F7F7F', w:10 },
+  ];
+
+  // ── Init ──
+  (function init() {
+    document.getElementById('weight-bars').innerHTML = WEIGHTS.map(w =>
+      `<div class="bar-row">
+        <span class="bar-label">${w.label}</span>
+        <div class="bar-track"><div class="bar-fill" style="width:${w.w}%;background:${w.color}"></div></div>
+        <span class="bar-val">${w.w}%</span>
+      </div>`).join('');
+    keywords = [...ROLE_KEYWORDS.qa_engineer];
+    renderChips();
+  })();
+
+  function selectRole(btn) {
+    document.querySelectorAll('.role-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    keywords = [...ROLE_KEYWORDS[btn.dataset.role]];
+    renderChips();
+  }
+
+  function renderChips() {
+    document.getElementById('chip-container').innerHTML = keywords.map((k,i) =>
+      `<span class="chip">${k}<span class="chip-x" onclick="removeKeyword(${i})">×</span></span>`).join('');
+  }
+  function handleKeyword(e) {
+    if (e.key==='Enter'||e.key===',') {
+      e.preventDefault();
+      const val = e.target.value.replace(',','').trim();
+      if (val && !keywords.includes(val)) { keywords.push(val); renderChips(); }
+      e.target.value = '';
+    }
+  }
+  function removeKeyword(i) { keywords.splice(i,1); renderChips(); }
+
+  // ── File handling ──
+  function handleDragOver(e) { e.preventDefault(); document.getElementById('upload-zone').classList.add('dragover'); }
+  function handleDragLeave()  { document.getElementById('upload-zone').classList.remove('dragover'); }
+  function handleDrop(e) {
+    e.preventDefault();
+    document.getElementById('upload-zone').classList.remove('dragover');
+    const file = e.dataTransfer.files[0];
+    if (file) registerFile(file);
+  }
+  function handleFileSelect(e) { if (e.target.files[0]) registerFile(e.target.files[0]); }
+
+  function registerFile(file) {
+    const ext = file.name.split('.').pop().toLowerCase();
+    if (!['pdf','doc','docx'].includes(ext)) { alert('Please upload a PDF, DOC, or DOCX file.'); return; }
+    uploadedFile = file;
+    const zone = document.getElementById('upload-zone');
+    zone.classList.add('has-file');
+    document.getElementById('upload-icon').textContent = ext === 'pdf' ? '📕' : '📘';
+    const shortName = file.name.length > 40 ? file.name.substring(0,38)+'…' : file.name;
+    document.getElementById('upload-title').textContent = shortName;
+    document.getElementById('upload-sub').textContent = `${ext.toUpperCase()} · Ready to submit · Click × to remove`;
+    document.getElementById('file-tag-wrap').innerHTML =
+      `<span class="file-tag">${ext.toUpperCase()} <span class="file-tag-x" onclick="clearFile(event)">×</span></span>`;
+    document.getElementById('resume-input').placeholder = `"${file.name}" will be submitted to the server for extraction.`;
+  }
+
+  function clearFile(e) {
+    if (e) e.stopPropagation();
+    uploadedFile = null;
+    document.getElementById('upload-zone').classList.remove('has-file');
+    document.getElementById('upload-icon').textContent = '📄';
+    document.getElementById('upload-title').textContent = 'Upload Resume File';
+    document.getElementById('upload-sub').textContent = 'PDF, DOC or DOCX · Drag & drop or click to browse';
+    document.getElementById('file-tag-wrap').innerHTML = '';
+    document.getElementById('file-input').value = '';
+    document.getElementById('resume-input').placeholder = 'Paste the candidate\'s resume here…';
+  }
+
+  function loadSample() {
+    clearFile();
+    document.getElementById('resume-input').value = `Priya Sharma
+Email: priya.sharma@email.com | Phone: +91-98765-43210
+
+PROFESSIONAL SUMMARY
+Results-driven QA Engineer with 4 years of experience in manual and automation testing.
+Proficient in Selenium WebDriver, TestNG, and JIRA. Strong background in Agile/Scrum
+methodologies with hands-on experience in API Testing using Postman and Rest-Assured.
+
+WORK EXPERIENCE
+Senior QA Engineer | TechSoft Solutions, Bangalore | June 2022 – Present
+• Built automation frameworks using Selenium WebDriver with Java and TestNG
+• Performed API testing using Postman and Rest-Assured
+• Integrated automation scripts with Jenkins CI/CD pipelines
+• Conducted regression testing, smoke testing, and UAT coordination
+• Logged and tracked defects using JIRA
+
+QA Analyst | Infoway Systems, Pune | Aug 2020 – May 2022
+• Manual testing of e-commerce and banking web applications
+• Prepared test plans, test cases, and test summary reports
+
+SKILLS
+Selenium WebDriver, TestNG, JUnit, Postman, JIRA, Git, Jenkins, Agile, Scrum, SQL
+
+CERTIFICATIONS
+• ISTQB Foundation Level Certified`;
+  }
+
+  function clearAll() {
+    clearFile();
+    document.getElementById('resume-input').value = '';
+    const r = document.getElementById('results');
+    r.className=''; r.innerHTML=''; r.style.display='none';
+  }
+
+  // ── Analyse — POST to FastAPI /analyze ──
+  async function analyzeResume() {
+    const resumeText = document.getElementById('resume-input').value.trim();
+    if (!uploadedFile && !resumeText) { alert('Please upload a file or paste resume text.'); return; }
+    if (!keywords.length) { alert('Please add at least one keyword.'); return; }
+
+    const btn = document.getElementById('analyze-btn');
+    btn.disabled = true;
+    btn.innerHTML = '<div class="spinner" style="width:16px;height:16px;border-width:2px;"></div> Analysing…';
+
+    const resultsDiv = document.getElementById('results');
+    resultsDiv.style.display = 'block';
+    resultsDiv.className = 'visible';
+    resultsDiv.innerHTML = `
+      <div class="results-card">
+        <div class="loading-wrap">
+          <div class="spinner"></div>
+          Submitting to AI screening engine${uploadedFile ? ' — extracting ' + uploadedFile.name : ''}…
+        </div>
+      </div>`;
+
+    const roleBtn = document.querySelector('.role-btn.active');
+    const roleName = roleBtn ? roleBtn.textContent.trim() : 'QA Engineer';
+
+    const form = new FormData();
+    form.append('resume_text', uploadedFile ? '' : resumeText);
+    form.append('role',        roleName);
+    form.append('keywords',    keywords.join(','));
+    form.append('threshold',   threshold);
+    form.append('exp_level',   document.getElementById('exp-level').value);
+    if (uploadedFile) form.append('file', uploadedFile);
+
+    try {
+      const response = await fetch('/analyze', { method: 'POST', body: form });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.detail || `Server error ${response.status}`);
+      renderResults(data);
+    } catch (err) {
+      resultsDiv.innerHTML = `<div class="results-card"><div class="error-box">⚠️ ${err.message}</div></div>`;
+    } finally {
+      btn.disabled = false;
+      btn.innerHTML = '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1L13 7L7 13M1 7H13" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg> Analyse Resume';
+    }
+  }
+
+  function verdictClass(v) {
+    if (v==='STRONG FIT') return 'strong';
+    if (v==='GOOD FIT')   return 'good';
+    if (v==='PARTIAL FIT') return 'partial';
+    return 'weak';
+  }
+
+  function renderResults(r) {
+    const score       = r.score;
+    const shortlisted = score >= threshold;
+    const circ        = 2 * Math.PI * 42;
+    const dash        = circ - (score/100) * circ;
+
+    // Donut colour
+    const donutColor  = score >= 75 ? '#22992E' : score >= 50 ? '#D04A02' : '#E0301E';
+
+    document.getElementById('results').innerHTML = `
+      <div class="results-card">
+
+        <!-- Score band -->
+        <div class="score-band">
+          <div class="score-donut-wrap">
+            <svg width="96" height="96" viewBox="0 0 96 96">
+              <circle cx="48" cy="48" r="42" fill="none" stroke="#E8E8E8" stroke-width="7"/>
+              <circle cx="48" cy="48" r="42" fill="none" stroke="${donutColor}" stroke-width="7"
+                stroke-dasharray="${circ}" stroke-dashoffset="${dash}"
+                stroke-linecap="round" transform="rotate(-90 48 48)"
+                style="transition:stroke-dashoffset 1s cubic-bezier(0.16,1,0.3,1)"/>
+            </svg>
+            <div class="score-donut-center">
+              <span class="score-num" style="color:${donutColor}">${score}</span>
+              <span class="score-denom">/ 100</span>
+            </div>
+          </div>
+
+          <div class="score-meta">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;flex-wrap:wrap;">
+              <span class="verdict-tag ${verdictClass(r.verdict)}">${r.verdict}</span>
+              <span class="shortlist-pill ${shortlisted?'yes':'no'}">
+                ${shortlisted ? '✓ Shortlist Recommended' : '✕ Below Threshold'}
+              </span>
+            </div>
+            <div class="score-summary">${r.summary}</div>
+          </div>
+        </div>
+
+        <!-- Keyword analysis -->
+        <div class="result-section">
+          <div class="field-label">Keyword Analysis
+            <span style="font-size:11px;color:var(--pwc-grey-50);font-weight:400;text-transform:none;letter-spacing:0;">
+              ${r.keyword_hits.length} of ${r.keyword_hits.length+r.keyword_misses.length} matched
+            </span>
+          </div>
+          <div class="kw-grid">
+            ${r.keyword_hits.map(k  => `<span class="kw-hit found">✓ ${k}</span>`).join('')}
+            ${r.keyword_misses.map(k => `<span class="kw-hit missing">— ${k}</span>`).join('')}
+          </div>
+        </div>
+
+        <!-- Dimension breakdown -->
+        <div class="result-section">
+          <div class="field-label">Score Breakdown</div>
+          ${WEIGHTS.map(w => `
+            <div class="res-bar-row">
+              <span class="res-bar-label">${w.label}</span>
+              <div class="res-bar-track">
+                <div class="res-bar-fill" style="width:${r.breakdown[w.key]}%;background:${w.color}"></div>
+              </div>
+              <span class="res-bar-val">${r.breakdown[w.key]}</span>
+            </div>`).join('')}
+        </div>
+
+        <!-- Recruiter note -->
+        <div class="result-section">
+          <div class="field-label">Recruiter Note</div>
+          <div class="ai-note"><strong>AI Assessment —</strong> ${r.summary}</div>
+        </div>
+
+      </div>`;
+  }
+</script>
+</body>
+</html>
