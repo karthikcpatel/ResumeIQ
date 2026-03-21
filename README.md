@@ -15,7 +15,6 @@ resumeiq/
 │   └── index.html     # Frontend UI (Jinja2 template)
 ├── static/            # CSS / JS assets (if separated later)
 ├── .env               # Your API key — never commit this
-├── .env.example       # Safe template to share
 ├── requirements.txt
 ├── Dockerfile
 ├── nginx.conf
@@ -65,14 +64,14 @@ ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxx
 ## Step 4 — Run Locally
 
 ```bash
-uvicorn main:app --reload --port 8000
+uvicorn main:app --reload --port 1506
 ```
 
-Open your browser at: http://localhost:8000
+Open your browser at: http://localhost:1506
 
 The `--reload` flag auto-restarts the server when you save a file — useful during development.
 
-You can also explore the auto-generated API docs at: http://localhost:8000/docs
+You can also explore the auto-generated API docs at: http://localhost:1506/docs
 
 ---
 
@@ -106,7 +105,7 @@ echo "ANTHROPIC_API_KEY=sk-ant-your-key" >> .env
 For a quick persistent start:
 
 ```bash
-nohup uvicorn main:app --host 0.0.0.0 --port 8000 --workers 2 &
+nohup uvicorn main:app --host 0.0.0.0 --port 1506 --workers 2 &
 ```
 
 For a production-grade setup, use systemd (see Step 6).
@@ -185,7 +184,7 @@ docker build -t resumeiq .
 # Run with your .env file
 docker run -d \
   --name resumeiq \
-  -p 8000:8000 \
+  -p 1506:1506 \
   --env-file .env \
   --restart unless-stopped \
   resumeiq
