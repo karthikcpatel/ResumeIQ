@@ -64,6 +64,7 @@ ANTHROPIC_API_KEY=sk-ant-xxxxxxxxxxxxxxxx
 ## Step 4 — Run Locally
 
 ```bash
+python -m uvicorn main:app --port 1506
 uvicorn main:app --reload --port 1506
 ```
 
